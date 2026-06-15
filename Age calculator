@@ -1,0 +1,22 @@
+from datetime import date
+
+def calculate_age(birth_year,birth_month,birth_day):
+  today= date.today()
+  age= today.year-birth_year
+  bday_not_passed=(today.month,today.day)<(birth_month,birth_day)
+  age= age-bday_not_passed
+  return age
+
+print("real-time age calculator")
+print("="*30)
+
+try:
+  year=int(input("enter birth year: "))
+  month=int(input("enter birth month: "))
+  day=int(input("enter birth day: "))
+
+  final_age=calculate_age(year,month,day)
+  print(f"u are {final_age} years old ")
+
+except ValueError:
+  print("\n error: pls enter numbers only for the date fields")
